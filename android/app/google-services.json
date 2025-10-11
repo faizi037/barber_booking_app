@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "426078771461",
+    "project_id": "barberapp-82a21",
+    "storage_bucket": "barberapp-82a21.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:426078771461:android:eef437e181272e18263f6c",
+        "android_client_info": {
+          "package_name": "com.example.barber_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "426078771461-2etklon4lb2popaa689egoc3kpic49ff.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.barber_app",
+            "certificate_hash": "b2388034081e19179534ff7fa04cc916e77acef3"
+          }
+        },
+        {
+          "client_id": "426078771461-ac6j979d2fsfrhd6pebd7i22lnhm7ivu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnLE6GChdK48b-5xg_YSUEmLIEpZZ2yTg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "426078771461-ac6j979d2fsfrhd6pebd7i22lnhm7ivu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
