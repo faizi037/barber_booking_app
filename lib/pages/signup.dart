@@ -175,7 +175,7 @@ class _SignUpState extends State<SignUp> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const SizedBox(height: 60),
+                              SizedBox(height: MediaQuery.of(context).size.height * 0.08),
                               const Text(
                                 "Hello....!",
                                 style: TextStyle(
@@ -184,7 +184,7 @@ class _SignUpState extends State<SignUp> {
                                   color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(height: 40),
+                              SizedBox(height: MediaQuery.of(context).size.height * 0.05),
 
                               // Name
                               TextField(
@@ -262,13 +262,13 @@ class _SignUpState extends State<SignUp> {
                               ),
                               const SizedBox(height: 30),
 
-                              // Signup Button
-                              Center(
+                              // Signup Button - Made Responsive
+                              SizedBox(
+                                width: double.infinity,
                                 child: ElevatedButton(
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.deepOrange,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 100, vertical: 15),
+                                    padding: const EdgeInsets.symmetric(vertical: 15),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(30),
                                     ),

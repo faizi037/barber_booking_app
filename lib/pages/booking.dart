@@ -72,32 +72,29 @@ class _BookingPageState extends State<BookingPage> {
                   style: TextStyle(color: Colors.white70, fontSize: 16),
                 ),
               )
-            : Stack(
-                children: [
-                 
-                  const Center(
-                    child: Text(
-                      "No bookings yet.\nTap 'Book a Service' to get started!",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, fontSize: 18),
-                    ),
-                  ),
-               
-                  StreamBuilder<QuerySnapshot>(
-                    stream: bookings
-                        .where('email', isEqualTo: userEmail)
-                        .orderBy('timestamp', descending: true)
-                        .snapshots(),
-                    builder: (context, snapshot) {
-                      if (!snapshot.hasData) return const SizedBox.shrink();
+            : StreamBuilder<QuerySnapshot>(
+                stream: bookings
+                    .where('email', isEqualTo: userEmail)
+                    .orderBy('timestamp', descending: true)
+                    .snapshots(),
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData) return const SizedBox.shrink();
 
-                      final docs = snapshot.data!.docs;
-                      if (docs.isEmpty) return const SizedBox.shrink();
+                  final docs = snapshot.data!.docs;
+                  if (docs.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        "No bookings yet.\nTap 'Book a Service' to get started!",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70, fontSize: 18),
+                      ),
+                    );
+                  }
 
-                      return ListView.builder(
-                        padding: const EdgeInsets.all(16),
-                        itemCount: docs.length,
-                        itemBuilder: (context, index) {
+                  return ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: docs.length,
+                    itemBuilder: (context, index) {
                           final doc = docs[index];
                           final data = doc.data() as Map<String, dynamic>;
 
@@ -235,8 +232,6 @@ class _BookingPageState extends State<BookingPage> {
                       );
                     },
                   ),
-                ],
-              ),
         bottomNavigationBar: CustomBottomNav(
           currentIndex: 1,
           onTap: (index) {

@@ -4,7 +4,9 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'payment_success_page.dart';
+import '../services/constant.dart';
 
 class DetailPage extends StatefulWidget {
   final String serviceName;
@@ -48,7 +50,7 @@ class _DetailPageState extends State<DetailPage> {
     setState(() => isLoading = true);
 
     try {
-      final url = Uri.parse('http://192.168.1.7:5000/create-payment-intent');
+      final url = Uri.parse('$backendUrl/create-payment-intent');
       final response = await http.post(
         url,
         headers: {'Content-Type': 'application/json'},
@@ -78,7 +80,7 @@ class _DetailPageState extends State<DetailPage> {
         "serviceName": widget.serviceName,
         "price": "\$${widget.price}",
         "day": day,
-        "time": time,
+        "time": DateFormat('hh:mm a').format(DateTime.now()),
         "timestamp": FieldValue.serverTimestamp(),
       });
 

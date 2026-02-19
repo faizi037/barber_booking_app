@@ -71,7 +71,7 @@ class _HomeState extends State<Home> {
                   padding: const EdgeInsets.only(left: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
                         "GOOD MORNING",
                         style: TextStyle(
@@ -88,8 +88,8 @@ class _HomeState extends State<Home> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(right: 120.0),
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.4,
                         child: Divider(
                           color: Color(0xfffdece7),
                           thickness: 4.0,

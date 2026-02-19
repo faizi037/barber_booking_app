@@ -141,7 +141,7 @@ class _LogInState extends State<LogIn> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 100),
+                        SizedBox(height: MediaQuery.of(context).size.height * 0.12),
                         const Text(
                           "Welcome\nBack",
                           style: TextStyle(
@@ -150,7 +150,7 @@ class _LogInState extends State<LogIn> {
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 40),
+                        SizedBox(height: MediaQuery.of(context).size.height * 0.05),
 
                         // 📧 Email Input
                         TextField(
@@ -213,15 +213,15 @@ class _LogInState extends State<LogIn> {
                         ),
                         const SizedBox(height: 20),
 
-                        // 🔘 Login Button
-                        Center(
+                        // 🔘 Login Button - Made Responsive
+                        SizedBox(
+                          width: double.infinity,
                           child: _isLoading
-                              ? const CircularProgressIndicator(color: Colors.white)
+                              ? const Center(child: CircularProgressIndicator(color: Colors.white))
                               : ElevatedButton(
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.deepOrange,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 100, vertical: 15),
+                                    padding: const EdgeInsets.symmetric(vertical: 15),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(30),
                                     ),

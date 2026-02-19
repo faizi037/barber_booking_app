@@ -40,33 +40,36 @@ class _OnboardingState extends State<Onboarding> {
                     ),
                   ),
                   const SizedBox(height: 30.0),
-                  Material(
-                    elevation: 6.0,
-                    borderRadius: BorderRadius.circular(25),
-                    child: InkWell(
-                      onTap: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const SignUp()),
-                        );
-                      },
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                    child: Material(
+                      elevation: 6.0,
                       borderRadius: BorderRadius.circular(25),
-                      child: Container(
-                        height: 70,
-                        width: 280,
-                        padding: const EdgeInsets.all(16.0),
-                        decoration: BoxDecoration(
-                          color: const Color(0xfffdece7),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            "BOOK NOW",
-                            style: TextStyle(
-                              color: Color(0xff2c3925),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 24.0,
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const SignUp()),
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(25),
+                        child: Container(
+                          height: 60,
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16.0),
+                          decoration: BoxDecoration(
+                            color: const Color(0xfffdece7),
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "BOOK NOW",
+                              style: TextStyle(
+                                color: Color(0xff2c3925),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 22.0,
+                              ),
                             ),
                           ),
                         ),

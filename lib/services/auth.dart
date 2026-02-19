@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart'; // ✅ Import dotenv
+import 'package:flutter_dotenv/flutter_dotenv.dart'; 
 
 class AuthMethods {
   final FirebaseAuth auth = FirebaseAuth.instance;
@@ -26,6 +26,9 @@ class AuthMethods {
   //  Sign in with Google and link email/password (secure password from .env)
   Future<User?> signInWithGoogle() async {
     try {
+      //  Use signOut instead of disconnect for faster session clearing while still allowing account selection
+      await _googleSignIn.signOut(); 
+      
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) return null;
 
@@ -38,21 +41,23 @@ class AuthMethods {
       );
 
       final userCredential = await auth.signInWithCredential(credential);
+      final user = userCredential.user;
 
-      print("Signed in as: ${FirebaseAuth.instance.currentUser?.email}");
+      print("Signed in as: ${user?.email}");
 
-      //  Get hidden password from .env file
-      final hiddenPassword = dotenv.env['PASSWORD'] ?? '';
+      //  Speed Optimization: Check if already linked before calling linkEmailPassword
+      // This saves a redundant network request if the user has logged in before.
+      bool isAlreadyLinked = user?.providerData.any((p) => p.providerId == 'password') ?? false;
 
-      //  Only link if not already linked
-      if (!(userCredential.user?.providerData
-              .any((p) => p.providerId == 'password') ??
-          false)) {
+      if (user != null && !isAlreadyLinked) {
+        final hiddenPassword = dotenv.env['PASSWORD'] ?? '';
         await linkEmailPassword(hiddenPassword);
+        print(" Google Sign-In: Link established.");
+      } else {
+        print(" Google Sign-In: Already linked or no user.");
       }
 
-      print(" Google Sign-In complete & linked to Email/Password.");
-      return userCredential.user;
+      return user;
     } catch (e) {
       print("Google Sign-In error: $e");
       return null;
